@@ -1,0 +1,42 @@
+name: Release RPM
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    container: fedora:45
+
+    steps:
+      - name: Install Git and GitHub CLI
+        run: dnf install -y git gh
+
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Install dependencies
+        run: ./scripts/install-dependencies.sh
+
+      - name: Build RPM
+        run: ./scripts/build.sh
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="$(rpm -qp --qf '%{VERSION}' dist/*.rpm)"
+          TAG="v${VERSION}"
+
+          if gh release view "$TAG" &>/dev/null; then
+            echo "Release $TAG already exists."
+            exit 0
+          fi
+
+          gh release create "$TAG" \
+            dist/*.rpm \
+            --title "Yandex Music $VERSION" \
+            --notes "Unofficial Fedora RPM package for Yandex Music $VERSION."

@@ -33,6 +33,13 @@ curl -fL "$DEB_URL" -o "$DEB_FILE"
 echo "Downloaded package:"
 du -h "$DEB_FILE"
 
+DEB_VERSION="$(dpkg-deb -f "$DEB_FILE" Version)"
+DEB_VERSION="${DEB_VERSION%%-*}"
+if [[ "$DEB_VERSION" != "$RPM_VERSION" ]]; then
+    echo "Version mismatch: URL says $RPM_VERSION, DEB says $DEB_VERSION" >&2
+    exit 1
+fi
+
 RPMBUILD_DIR="$WORK_DIR/rpmbuild"
 mkdir -p "$RPMBUILD_DIR"/{BUILD,RPMS,SOURCES,SPECS,SRPMS}
 cp "$DEB_FILE" "$RPMBUILD_DIR/SOURCES/yandexmusic.deb"

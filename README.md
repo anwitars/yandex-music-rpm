@@ -26,7 +26,11 @@ The installer builds the RPM locally and installs it using DNF.
 - rpm-build
 - sudo privileges
 
-### Install Dependencies
+The installer script automatically detects and installs missing dependencies.
+
+### Manually Install Dependencies
+
+If you wish to build the rpm without using the installer (which installs it onto the system), you need to install the dependencies manually:
 
 ```bash
 sudo dnf install curl jq dpkg rpm-build

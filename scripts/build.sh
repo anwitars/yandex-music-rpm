@@ -7,6 +7,9 @@ WORK_DIR="$(mktemp -d)"
 OUTPUT_DIR="$PROJECT_ROOT/dist"
 mkdir -p "$OUTPUT_DIR"
 
+rm -rf "$OUTPUT_DIR"
+mkdir -p "$OUTPUT_DIR"
+
 trap 'rm -rf "$WORK_DIR"' EXIT
 
 DEB_FILE="$WORK_DIR/yandexmusic.deb"

@@ -13,14 +13,8 @@ Source0:        yandexmusic.deb
 BuildArch:      x86_64
 
 Requires:       gtk3
-Requires:       libnotify
-Requires:       nss
-Requires:       libXScrnSaver
-Requires:       libXtst
 Requires:       xdg-utils
 Requires:       at-spi2-core
-Requires:       libuuid
-Requires:       libsecret
 
 Recommends:     libappindicator-gtk3
 

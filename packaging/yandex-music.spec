@@ -2,7 +2,7 @@
 %global __brp_strip_comment_note %{nil}
 
 Name:           yandex-music
-Version:        5.131.0
+Version:        %{version}
 Release:        1%{?dist}
 Summary:        Yandex Music desktop application
 

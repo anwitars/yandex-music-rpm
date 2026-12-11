@@ -1,10 +1,22 @@
 # Yandex Music for Fedora
 
+[![Latest Release](https://img.shields.io/github/v/release/anwitars/yandex-music-rpm)](https://github.com/anwitars/yandex-music-rpm/releases/latest)
+
 Unoffical RPM packaging for the Yandex Music desktop application.
 
 This project downloads the official Yandex Music Debian package and repackages it as an RPM for Fedora.
 
 ## Installation
+
+### Download RPM
+
+Download the latest RPM from [GitHub Releases](https://github.com/anwitars/yandex-music-rpm/releases/latest).
+
+Install it with:
+
+```bash
+sudo dnf install ./yandex-music-*.rpm
+```
 
 ### Manually
 

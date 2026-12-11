@@ -2,7 +2,7 @@
 
 [![Latest Release](https://img.shields.io/github/v/release/anwitars/yandex-music-rpm)](https://github.com/anwitars/yandex-music-rpm/releases/latest)
 
-Unoffical RPM packaging for the Yandex Music desktop application.
+Unofficial RPM packaging for the Yandex Music desktop application, targeting Fedora.
 
 This project downloads the official Yandex Music Debian package and repackages it as an RPM for Fedora.
 
@@ -28,21 +28,29 @@ cd yandex-music-rpm
 ./install.sh
 ```
 
-The installer builds the RPM locally and installs it using DNF.
+The installer automatically installs missing build dependencies, downloads the latest official Yandex Music Debian package, builds an RPM locally, and installs it using DNF.
 
 ## Requirements
 
-- curl
-- jq
-- dpkg-deb
-- rpm-build
+- Fedora Linux (tested on Fedora 45)
 - sudo privileges
 
-The installer script automatically detects and installs missing dependencies.
+The prebuilt RPM requires no build tools.
+
+### Build Dependencies
+
+When building from source, the following tools are required:
+
+- curl
+- jq
+- dpkg
+- rpm-build
+
+The installer automatically detects and installs missing dependencies.
 
 ### Manually Install Dependencies
 
-If you wish to build the rpm without using the installer (which installs it onto the system), you need to install the dependencies manually:
+If you want to build without using the installer:
 
 ```bash
 sudo dnf install curl jq dpkg rpm-build

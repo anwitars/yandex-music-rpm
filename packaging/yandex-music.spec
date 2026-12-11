@@ -30,7 +30,7 @@ tar -xf data.tar.xz
 %install
 cp -a extracted/opt %{buildroot}/
 cp -a extracted/usr %{buildroot}/
-chmod 4755 "%{buildroot}/opt/Яндекс Музыка/chrome-sandbox"
+chmod 0755 "%{buildroot}/opt/Яндекс Музыка/chrome-sandbox"
 
 %files
 /opt/Яндекс\ Музыка/
